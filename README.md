@@ -14,6 +14,17 @@ daily loss brake. Every race order is tagged `mf1.<commit8>.<n>` and only the pr
 traded. `PREDICTED.json` is the bind-by-receipt file linking this entry to the fresh predicted.gg
 agent `@meridian-forecast-hrze`.
 
+**Live tuning (2027-01-01, runtime environment only — `bot.py` is unchanged from the submitted
+commit).** With 34 hours of the window left and the momentum book down about 4% of equity, the
+same bot was re-parameterised through `run-bot.sh` to hold near-certainty convergence contracts
+instead: entries only at mid >= 0.78, one order of at most 24% of equity (the venue refuses any
+order above 25%), 85% gross cap, a 6-cent stop, no take-profit, brakes off. The underwater
+momentum positions were flushed with a one-cycle `STOP=0.01` run (tags 16-20), then the book was
+rebuilt (tags 21-27) into `ISRAEL_X_IRAN_CEASEFIRE_CONTINUES_THROUG_*_YES` (the 40-hour and
+64-hour contracts), `B300_AVERAGE_RENTAL_PRICE_IN_FEBRUARY_2027_NO`,
+`WILL_CHINA_INVADE_TAIWAN_BY_JUNE_30_2027_NO`, `WILL_BITCOIN_REACH_52K_DECEMBER_28_JANUARY_3_2027_NO`
+and `CUBAN_REGIME_FALLS_BY_JANUARY_31_2027_NO`. Every order still carries `mf1.fc008216.<n>`.
+
 ## Run it
 
 ```sh
